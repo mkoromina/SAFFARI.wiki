@@ -17,7 +17,8 @@ The pipeline is comprised of the following 3 Snakemake modules:
 - [LDStorev2](http://www.christianbenner.com/#) (*optional*) 
 
 You will need to activate the snakemake conda/mamba environment prior to the pipeline execution. Make sure to also follow the directory structures as found in the github page (scripts, resources, workflow, envs).
-Current Snakemake version supported: 7.6.2.
+
+** Current Snakemake version supported: 7.6.2.**
 
 Note that in order to run snakemake pipelines, you should follow one of the two options: 
 - set up a slurm or lsf profile as in https://github.com/Snakemake-Profiles/slurm or https://github.com/Snakemake-Profiles/lsf which will parallelize job submission and execution. The pipeline's modules can then be run by ```snakemake --profile lsf```.
