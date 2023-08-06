@@ -41,7 +41,7 @@ Top loci file is derived from the Ricopili clumping procedure and should include
 
 Annotations (baseline LF2.2 model) for estimating the functional priors (rule l2reg_sldsc) can be downloaded from [here](https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz). Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (s3://broad-alkesgroup-ukbb-ld/UKBB_LD/).
 
-Note! The last module for now works mainly through and it's WIP to integrate it as part of the full snakemake pipeline.
+Note! The last module for now works mainly through R and it's WIP to integrate it as part of the full snakemake pipeline.
 
 ## Credits
 This work would not have been feasible without the contribution and wonderful work of other researchers:
