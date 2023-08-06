@@ -4,9 +4,9 @@ Welcome to the finemapping_smk wiki!
 A comprehensive statistical and functional finemapping pipeline incorporating 4 fine-mapping tools (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two differential finemapping ranges/windows (3Mb window or windows defined by the LD structure).
 
 The pipeline is comprised of the following 3 Snakemake modules:
-- fetching the correct UKB LD matrix name for each GWS locus 
-- running fine-mapping on cleaned GWAS summary statistics
-- merging all independent fine-mapping jobs and processing the derived files.
+- fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names)
+- running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC or fine-mapping_multiple_GWAS)
+- merging all independent fine-mapping jobs and processing the derived files. (WIP: credible_sets)
 
 ## Dependencies
 
@@ -40,6 +40,8 @@ Top loci file is derived from the Ricopili clumping procedure and should include
 (Gene, Locus fields can include the same information, range.left and range.right are defined as the 'fine-mapping windows')
 
 Annotations (baseline LF2.2 model) for estimating the functional priors (rule l2reg_sldsc) can be downloaded from [here](https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz). Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (s3://broad-alkesgroup-ukbb-ld/UKBB_LD/).
+
+Note! The last module for now works mainly through and it's WIP to integrate it as part of the full snakemake pipeline.
 
 ## Credits
 This work would not have been feasible without the contribution and wonderful work of other researchers:
