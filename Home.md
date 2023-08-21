@@ -5,7 +5,7 @@ A comprehensive statistical and functional finemapping pipeline incorporating 4 
 
 The pipeline is comprised of the following 3 Snakemake modules:
 - fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names)
-- running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC or fine-mapping_multiple_GWAS)
+- running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC)
 - merging all independent fine-mapping jobs and processing the derived files. (WIP: credible_sets)
 
 ## Dependencies
