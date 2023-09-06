@@ -3,6 +3,10 @@ Welcome to the finemapping_smk wiki!
 # Snakemake fine-mapping pipeline
 A comprehensive statistical and functional finemapping pipeline incorporating 4 fine-mapping tools (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two differential finemapping ranges/windows (3Mb window or windows defined by the LD structure).
 
+There are two different branches that are supported:
+-**main**: this branch can be used to either run one GWAS at a time or multiple ones (check the "_multiple" extension in the corresponding files).
+-**using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group. (stored by the Raj Group in the Minerva cluster).
+
 The pipeline is comprised of the following 3 Snakemake modules:
 - fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names)
 - running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC)
