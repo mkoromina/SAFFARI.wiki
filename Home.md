@@ -6,7 +6,7 @@ A comprehensive statistical and functional finemapping pipeline incorporating 4 
 There are two different branches that are currently supported:
 * **main**: this branch can be used to either run one GWAS at a time or multiple ones (check the "_multiple" extension in the corresponding files).
 
-* **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group. (stored by the Raj Group in the Minerva cluster).
+* **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group (stored by the Raj Group in the Minerva cluster).
 
 The **pipeline** is comprised of the following **3 Snakemake modules:**
 - fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names)
