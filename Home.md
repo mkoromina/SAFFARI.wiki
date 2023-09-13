@@ -1,4 +1,4 @@
-#Welcome to the "finemapping_smk" wiki!
+# Welcome to the "finemapping_smk" wiki!
 
 # Snakemake fine-mapping pipeline
 A comprehensive statistical and functional finemapping pipeline incorporating 4 fine-mapping tools (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two differential finemapping ranges/windows (3Mb window or windows defined by the LD structure).
