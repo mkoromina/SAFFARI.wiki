@@ -30,7 +30,7 @@ Note that in order to run snakemake pipelines, you should follow one of the two 
 - run ```snakemake -s Snakefile``` from within the directory, in which your Snakefile is stored, by using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
 
 If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the ``--configfile config.yaml`` argument. Make also sure to keep the Snakefiles either within the sandbox or the workflow subdirectory.
-Job submission should look like this: ```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml``
+Job submission should look like this: ```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml```
 
 
 ## Inputs
