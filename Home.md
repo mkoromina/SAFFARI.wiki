@@ -11,7 +11,7 @@ There are two different branches that are currently supported:
 The **pipeline** is comprised of the following **3 Snakemake modules:**
 - fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names)
 - running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC)
-- merging all independent fine-mapping jobs and processing the derived files. (WIP: credible_sets)
+- merging the final outputs in one file per fine-mapping approach
 
 ## Dependencies
 
