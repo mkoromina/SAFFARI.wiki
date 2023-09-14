@@ -22,8 +22,7 @@ The **pipeline** is comprised of the following **3 Snakemake modules:**
 - [LDStorev2](http://www.christianbenner.com/#) (*optional*) 
 
 You will need to activate the snakemake conda/mamba environment prior to the pipeline execution. 
-Make sure to also follow the directory structures as found in the github page (```scripts, resources, workflow, envs```).
-Make also sure to keep the Snakefiles either within the sandbox or the workflow subdirectory.
+Make sure to also follow the directory and file structures as found in the github page (```scripts, resources, workflow, envs```).
 
 **Current Snakemake version supported: 7.6.2.**
 
