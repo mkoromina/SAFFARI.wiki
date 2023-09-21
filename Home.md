@@ -29,6 +29,7 @@ Note that in order to run snakemake pipelines, you should follow one of the two 
 - set up a slurm or lsf profile as in https://github.com/Snakemake-Profiles/slurm or https://github.com/Snakemake-Profiles/lsf which will parallelize job submission and execution. The pipeline's modules can then be run by ```snakemake --profile lsf```.
 - run ```snakemake -s Snakefile``` from within the directory, in which your Snakefile is stored, by using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
 Job submission should look like this:
+
 `snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml`
 
 If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
@@ -45,7 +46,7 @@ GWAS columns from Ricopili include:
 (if you need to filter according to the MAF then the FRQ columns shall be renamed)
 
 Top loci file is derived from the Ricopili clumping procedure and should include the minimum fields:
-- ```SNP```    ```Chromosome```    ```Position```    ```Gene```    ```Locus```    ```range.left```    ```range.right```
+- ```SNP```    ```CHR```    ```BP```    ```Gene```    ```Locus```    ```range.left```    ```range.right```
 (Gene, Locus fields can include the same information, range.left and range.right are defined as the 'fine-mapping windows')
 
 Annotations (**baseline LF2.2 model**) for estimating the functional priors (```rule l2reg_sldsc```) can be downloaded from (**https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz**). Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (**s3://broad-alkesgroup-ukbb-ld/UKBB_LD/**).
