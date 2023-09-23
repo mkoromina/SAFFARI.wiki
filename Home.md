@@ -1,41 +1,43 @@
-## Welcome to the "finemapping_smk" wiki!
+## Welcome to the SAFFARI wiki!
 
-## Snakemake fine-mapping pipeline
+## Statistical And Functional Fine-mApping of GWAS Risk locI
+##SAFFARI 
+
 A comprehensive statistical and functional finemapping pipeline incorporating 4 fine-mapping tools (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two differential finemapping ranges/windows (3Mb window or windows defined by the LD structure).
 
 There are two different branches that are currently supported:
-* **main**: this branch can be used to either run one GWAS at a time or multiple ones (check the "_multiple" extension in the corresponding files).
-
-* **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group (stored by the Raj Group in the Minerva cluster).
+- **main**: this branch can be used to either run one GWAS at a time or multiple ones (check the "_multiple" extension in the corresponding files).
+- **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group (stored by the Raj Group in the Minerva cluster).
 
 The **pipeline** is comprised of the following **2 Snakemake modules:**
-- fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names)
+- fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names) and formatting the 
 - running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC)
 
-## Dependencies
+## Dependencies:
 
 - [Polyfun](https://github.com/omerwe/polyfun)
 - [FINEMAP](http://www.christianbenner.com/)
 - [SuSiE](https://github.com/stephenslab/susieR)
 - [Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html)
-- [LDStorev2](http://www.christianbenner.com/#) (*optional*) 
+- Annotations (**baseline LF2.2 model**) for estimating the functional priors (```rule l2reg_sldsc```) can be downloaded from (**https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz**). 
+- Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (**s3://broad-alkesgroup-ukbb-ld/UKBB_LD/**).
 
-You will need to activate the snakemake conda/mamba environment prior to the pipeline execution. 
-Make sure to also follow the directory and file structures as found in the github page (```scripts, resources, workflow, envs```).
 
 **Current Snakemake version supported: 7.6.2.**
 
-Note that in order to run snakemake pipelines, you should follow one of the two options: 
-- set up a slurm or lsf profile as in https://github.com/Snakemake-Profiles/slurm or https://github.com/Snakemake-Profiles/lsf which will parallelize job submission and execution. The pipeline's modules can then be run by ```snakemake --profile lsf```.
-- run ```snakemake -s Snakefile``` from within the directory, in which your Snakefile is stored, by using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
+## General notes:
+
+- You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
+- Make sure to also follow the directory and file structures as found in the github page ("workflow" and "resources", then "scripts" and "envs").
+- Note that in order to run snakemake pipelines, you should follow one of the two options: 
+a). set up a **slurm or lsf profile** following the instructions in https://github.com/Snakemake-Profiles/slurm or https://github.com/Snakemake-Profiles/lsf, which will allow parallelization of job submission and execution. The pipeline's Snakemake modules can then be run simply by ```snakemake --profile lsf```.
+b). run ```snakemake -s Snakefile``` from the main director, using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
 Job submission should look like this:
-
-`snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml`
-
-If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
+```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml```
+- If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
 
 
-## Inputs
+## Inputs:
 
 To run this Snakemake pipeline with the different "modules", you will need two main inputs: (i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format) and (ii) a list of top loci to finemap (usually stored as a ```.csv```file). GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [Ricopili](https://sites.google.com/a/broadinstitute.org/ricopili/overview).
 
@@ -49,10 +51,8 @@ Top loci file is derived from the Ricopili clumping procedure and should include
 - ```SNP```    ```CHR```    ```BP```    ```Gene```    ```Locus```    ```range.left```    ```range.right```
 (Gene, Locus fields can include the same information, range.left and range.right are defined as the 'fine-mapping windows')
 
-Annotations (**baseline LF2.2 model**) for estimating the functional priors (```rule l2reg_sldsc```) can be downloaded from (**https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz**). Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (**s3://broad-alkesgroup-ukbb-ld/UKBB_LD/**).
 
-
-## Credits
+## Credits:
 This work would not have been feasible without the contribution and wonderful work of other researchers:
 - Omer Weissbrod,
 - Jonathan Coleman,
@@ -61,7 +61,7 @@ This work would not have been feasible without the contribution and wonderful wo
 - Brian Schilder.
 
 
-## Issues 
+## Issues:
 Shall any issues occur when running the pipeline, please feel free to open an issue on Github by providing a mini reproducible example.
 Contributions are also more than welcome!
 
