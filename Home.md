@@ -1,7 +1,6 @@
-## Welcome to the SAFFARI wiki!
+## Welcome to the **SAFFARI** wiki!
 
-## Statistical And Functional Fine-mApping of GWAS Risk locI
-##SAFFARI 
+## **S**tatistical **A**nd **F**unctional **F**ine-m**A**pping of GWAS **R**isk loc**I**: **SAFFARI** 
 
 A comprehensive statistical and functional finemapping pipeline incorporating 4 fine-mapping tools (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two differential finemapping ranges/windows (3Mb window or windows defined by the LD structure).
 
@@ -30,7 +29,9 @@ The **pipeline** is comprised of the following **2 Snakemake modules:**
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
 - Make sure to also follow the directory and file structures as found in the github page ("workflow" and "resources", then "scripts" and "envs").
 - Note that in order to run snakemake pipelines, you should follow one of the two options: 
+
 a). set up a **slurm or lsf profile** following the instructions in https://github.com/Snakemake-Profiles/slurm or https://github.com/Snakemake-Profiles/lsf, which will allow parallelization of job submission and execution. The pipeline's Snakemake modules can then be run simply by ```snakemake --profile lsf```.
+
 b). run ```snakemake -s Snakefile``` from the main director, using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
 Job submission should look like this:
 ```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml```
@@ -43,13 +44,13 @@ To run this Snakemake pipeline with the different "modules", you will need two m
 
 Future improvements in the pipeline include creating rules for GWAS sumstats processing and creating the top loci file. In the meantime, GWAS sumstats from Ricopili are accepted as an input.
 
-GWAS columns from Ricopili include:
+GWAS columns from Ricopili-based sumstats include:
 - ```CHR```    ```SNP```     ```BP```    ```A1```    ```A2```    ```FRQ_A_41917```    ```FRQ_U_371549```    ```INFO```    ```OR```    ```SE```    ```P```  ```ngt```    ```Direction```    ```HetISqt```    ```HetDf```    ```HetPVa```   ```Nca```    ```Nco```   ```Neff_half```
-(if you need to filter according to the MAF then the FRQ columns shall be renamed)
+(Note: if you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed).
 
 Top loci file is derived from the Ricopili clumping procedure and should include the minimum fields:
 - ```SNP```    ```CHR```    ```BP```    ```Gene```    ```Locus```    ```range.left```    ```range.right```
-(Gene, Locus fields can include the same information, range.left and range.right are defined as the 'fine-mapping windows')
+(Gene, Locus fields can include the same information, range.left and range.right are defined here as the 'fine-mapping windows').
 
 
 ## Credits:
