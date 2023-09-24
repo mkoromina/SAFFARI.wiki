@@ -30,7 +30,7 @@ The **pipeline** is comprised of the following **2 Snakemake modules:**
 - Make sure to also follow the directory and file structures as found in the github page ("workflow" and "resources", then "scripts" and "envs").
 - Note that in order to run snakemake pipelines, you should follow one of the two options: 
 
-a). set up a **slurm or lsf profile** following the instructions in https://github.com/Snakemake-Profiles/slurm or https://github.com/Snakemake-Profiles/lsf, which will allow parallelization of job submission and execution. The pipeline's Snakemake modules can then be run simply by ```snakemake --profile lsf```.
+a). set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. The pipeline's Snakemake modules can then be run simply by ```snakemake --profile slurm``` or ```snakemake --profile lsf``` respectively.
 
 b). run ```snakemake -s Snakefile``` from the main director, using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
 Job submission should look like this:
