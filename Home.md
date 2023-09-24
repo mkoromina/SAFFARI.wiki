@@ -36,7 +36,7 @@ b). run ```snakemake -s Snakefile``` from the main director, using screen sessio
 Job submission should look like this:
 ```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml```
 - If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
-- You can use either the ```range.left``` and ```range.right``` ranges from the Ricopili LD clumping procedure or ```beginning``` and ```end``` 3Mb ranges that are produced with the first module (fetch_UKB_LD_names).
+- You can use either the ```range.left``` and ```range.right``` ranges from the Ricopili LD clumping procedure or ```beginning``` and ```end``` 3Mb ranges that are produced with the first module (fetch_UKB_LD_names). These ranges can be arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefiles.
 
 ## Inputs
 
