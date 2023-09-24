@@ -12,7 +12,7 @@ The **pipeline** is comprised of the following **2 Snakemake modules:**
 - fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names) and formatting the 
 - running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC)
 
-## Dependencies:
+## Dependencies
 
 - [Polyfun](https://github.com/omerwe/polyfun)
 - [FINEMAP](http://www.christianbenner.com/)
@@ -24,7 +24,7 @@ The **pipeline** is comprised of the following **2 Snakemake modules:**
 
 **Current Snakemake version supported: 7.6.2.**
 
-## General notes:
+## General notes
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
 - Make sure to also follow the directory and file structures as found in the github page ("workflow" and "resources", then "scripts" and "envs").
@@ -38,7 +38,7 @@ Job submission should look like this:
 - If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
 
 
-## Inputs:
+## Inputs
 
 To run this Snakemake pipeline with the different "modules", you will need two main inputs: (i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format) and (ii) a list of top loci to finemap (usually stored as a ```.csv```file). GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [Ricopili](https://sites.google.com/a/broadinstitute.org/ricopili/overview).
 
@@ -53,7 +53,8 @@ Top loci file is derived from the Ricopili clumping procedure and should include
 (Gene, Locus fields can include the same information, range.left and range.right are defined here as the 'fine-mapping windows').
 
 
-## Credits:
+## Credits
+
 This work would not have been feasible without the contribution and wonderful work of other researchers:
 - Omer Weissbrod,
 - Jonathan Coleman,
@@ -62,7 +63,7 @@ This work would not have been feasible without the contribution and wonderful wo
 - Brian Schilder.
 
 
-## Issues:
-Shall any issues occur when running the pipeline, please feel free to open an issue on Github by providing a mini reproducible example.
-Contributions are also more than welcome!
+## Issues
+
+Shall any issues occur when running the pipeline, please feel free to open an issue on Github by providing a mini reproducible example. Contributions are also more than welcome!
 
