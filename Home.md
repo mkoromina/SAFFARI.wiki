@@ -2,7 +2,7 @@
 
 ## **S**tatistical **A**nd **F**unctional **F**ine-m**A**pping of GWAS **R**isk loc**I**: **SAFFARI** 
 
-A comprehensive statistical and functional finemapping pipeline incorporating 4 fine-mapping tools (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two differential finemapping ranges/windows (3Mb window or windows defined by the LD structure).
+A comprehensive statistical and functional fine-mapping pipeline incorporating 4 methods (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two fine-mapping windows.
 
 There are two different branches that are currently supported:
 - **main**: this branch can be used to either run one GWAS at a time or multiple ones (check the "_multiple" extension in the corresponding files).
@@ -36,7 +36,7 @@ b). run ```snakemake -s Snakefile``` from the main director, using screen sessio
 Job submission should look like this:
 ```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml```
 - If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
-
+- You can use either the ```range.left``` and ```range.right``` ranges from the Ricopili LD clumping procedure or ```beginning``` and ```end``` 3Mb ranges that are produced with the first module (fetch_UKB_LD_names).
 
 ## Inputs
 
