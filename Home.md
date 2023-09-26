@@ -9,8 +9,8 @@ There are two different branches that are currently supported:
 - **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group (stored by the Raj Group in the Minerva cluster).
 
 The **pipeline** is comprised of the following **2 Snakemake modules:**
-- fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names) and formatting the 
-- running fine-mapping on cleaned GWAS summary statistics (fine-mapping or fine-mapping_HRC)
+- fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names) while formatting accordingly the top loci file,
+- running fine-mapping using GWAS summary statistics and LD reference panels (fine-mapping or fine-mapping_HRC)
 
 ## Dependencies
 
@@ -27,12 +27,12 @@ The **pipeline** is comprised of the following **2 Snakemake modules:**
 ## General notes
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
-- Make sure to also follow the directory and file structures as found in the github page ("workflow" and "resources", then "scripts" and "envs").
+- Make sure to also follow the directory and file structures as found in the Github page ("workflow" and "resources", then "scripts" and "envs").
 - Note that in order to run snakemake pipelines, you should follow one of the two options: 
 
 a). set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. The pipeline's Snakemake modules can then be run simply by ```snakemake --profile slurm``` or ```snakemake --profile lsf``` respectively.
 
-b). run ```snakemake -s Snakefile``` from the main director, using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
+b). run ```snakemake -s Snakefile``` from the main directory, using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
 Job submission should look like this:
 ```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml```
 - If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
@@ -42,7 +42,7 @@ Job submission should look like this:
 
 To run this Snakemake pipeline with the different "modules", you will need two main inputs: (i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format) and (ii) a list of top loci to finemap (usually stored as a ```.csv```file). GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [Ricopili](https://sites.google.com/a/broadinstitute.org/ricopili/overview).
 
-Future improvements in the pipeline include creating rules for GWAS sumstats processing and creating the top loci file. In the meantime, GWAS sumstats from Ricopili are accepted as an input.
+Future improvements in the pipeline include creating rules for GWAS sumstats processing and creating the top loci file. In the meantime, GWAS sumstats in a Ricopili-based format are accepted as an input.
 
 GWAS columns from Ricopili-based sumstats include:
 - ```CHR```    ```SNP```     ```BP```    ```A1```    ```A2```    ```FRQ_A_41917```    ```FRQ_U_371549```    ```INFO```    ```OR```    ```SE```    ```P```  ```ngt```    ```Direction```    ```HetISqt```    ```HetDf```    ```HetPVa```   ```Nca```    ```Nco```   ```Neff_half```
