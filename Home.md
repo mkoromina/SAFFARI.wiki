@@ -5,7 +5,7 @@
 A comprehensive statistical and functional fine-mapping pipeline incorporating 4 methods (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two fine-mapping windows.
 
 There are two different branches that are currently supported:
-- **main**: this branch can be used to either run multiple GWAS at a time. (You can still run it for one GWAS at a time; to do this check the demo_oneGWAS folder.)
+- **main**: this branch can be used to either run multiple GWAS at a time. (You can still run it for one GWAS at a time; to do this, you can also check the demo_oneGWAS/ folder.)
 - **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group (stored by the Raj Group in the Minerva cluster).
 
 The **pipeline** is comprised of the following **2 Snakemake modules:**
