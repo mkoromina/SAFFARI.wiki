@@ -5,7 +5,7 @@
 A comprehensive statistical and functional fine-mapping pipeline incorporating 4 methods (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two fine-mapping windows.
 
 There are two different branches that are currently supported:
-- **main**: this branch can be used to either run one GWAS at a time or multiple ones (check the "_multiple" extension in the corresponding files).
+- **main**: this branch can be used to either run multiple GWAS at a time. (You can still run it for one GWAS at a time; to do this check the demo_oneGWAS folder.)
 - **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group (stored by the Raj Group in the Minerva cluster).
 
 The **pipeline** is comprised of the following **2 Snakemake modules:**
@@ -35,6 +35,7 @@ a). set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [
 b). run ```snakemake -s Snakefile``` from the main directory, using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
 Job submission should look like this:
 ```snakemake -S Snakefile --use-conda --configfile config.yaml --clusterconfig cluster.yaml```
+Make sure to edit accordingly the cluster.yaml (name of the partition and the queue of your cluster or supercomputer).
 - If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and add the `--configfile config.yaml` argument.
 - You can use either the ```range.left``` and ```range.right``` ranges from the Ricopili LD clumping procedure or ```beginning``` and ```end``` 3Mb ranges that are produced with the first module (fetch_UKB_LD_names). These ranges can be arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefiles.
 
