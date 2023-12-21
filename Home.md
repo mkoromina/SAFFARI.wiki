@@ -48,10 +48,11 @@ Future improvements in the pipeline include creating rules for GWAS sumstats pre
 GWAS columns from Ricopili-based sumstats include:
 - ```CHR```    ```SNP```     ```BP```    ```A1```    ```A2```    ```FRQ_A_41917```    ```FRQ_U_371549```    ```INFO```    ```OR```    ```SE```    ```P```  ```ngt```    ```Direction```    ```HetISqt```    ```HetDf```    ```HetPVa```   ```Nca```    ```Nco```   ```Neff_half```
 (Note: if you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed).
+(Note 2: minimum fields include a sample size parameter (n) and a whitespace-delimited input file with SNP rsids, chromosome and base pair info, and either a p-value, an effect size estimate and its standard error, a Z-score or a p-value.)
 
 Top loci file is derived from the Ricopili clumping procedure and should include the minimum fields:
-- ```SNP```    ```CHR```    ```BP```    ```Gene```    ```Locus```    ```range.left```    ```range.right```
-(Gene, Locus fields can include the same information, range.left and range.right are defined here as the 'fine-mapping windows').
+- ```SNP```    ```CHR```    ```BP```   ```range.left```    ```range.right```
+(An example of a top loci file is provided within the resources folder; range.left and range.right are defined here as the 'fine-mapping windows').
 
 
 ## Credits
