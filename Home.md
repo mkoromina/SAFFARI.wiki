@@ -41,9 +41,15 @@ Make sure to edit accordingly the cluster.yaml (name of the partition and the qu
 
 ## Inputs
 
-To run this Snakemake pipeline with the different "modules", you will need two main inputs: (i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format) and (ii) a list of top loci to finemap (stored as a ```.csv```file). GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [Ricopili](https://sites.google.com/a/broadinstitute.org/ricopili/overview). Please check the files within the ```resources``` folder to get a better overview of the essential columns needed for both inputs.
+To run this Snakemake pipeline with the different "modules", you will need two main inputs: 
 
-Future improvements in the pipeline include creating rules for GWAS sumstats pre-processing and creating the top loci file. In the meantime, GWAS sumstats in a Ricopili-based format are accepted as an input.
+(i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format) and 
+
+(ii) a list of top loci to finemap (stored as a ```.csv```file). 
+
+GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [Ricopili](https://sites.google.com/a/broadinstitute.org/ricopili/overview). Please check the files within the ```resources``` folder in this Github repository to get a better overview of the essential columns needed for both inputs.
+
+Future improvements in the pipeline include creating Snakemake rules for GWAS sumstats pre-processing and outputting the top loci file. In the meantime, GWAS sumstats in a Ricopili-based format are accepted as an input.
 
 GWAS columns from Ricopili-based sumstats include:
 - ```CHR```    ```SNP```     ```BP```    ```A1```    ```A2```    ```FRQ_A_41917```    ```FRQ_U_371549```    ```INFO```    ```OR```    ```SE```    ```P```  ```ngt```    ```Direction```    ```HetISqt```    ```HetDf```    ```HetPVa```   ```Nca```    ```Nco```   ```Neff_half```
