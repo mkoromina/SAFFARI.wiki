@@ -1,9 +1,9 @@
 You can alternatively install Snakemake through micromamba.
 
 Micromamba is a tiny version of the mamba package manager. It is a statically linked C++ executable with a separate command line interface. It does not need a base environment and does not come with a default version of Python.
-For more details see here https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html.
+For more details see [here](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html).
 
-Please see below for some generic instructions:
+Below you can find some generic instructions:
 
 ````
 rm -r micromamba
@@ -32,4 +32,4 @@ tacl p33 --upload snakemake.tar.gz
 
 ````
 
-Thanks Dennis van der Meer (@denvdm)!
+Thanks Dennis van der Meer (@denvdm) for the alternative code!
