@@ -28,14 +28,14 @@ You need to install the following dependencies prior to the workflow execution.
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
 - Make sure to also follow the directory and file structures as found in the Github page ("workflow" and "resources", then "scripts" and "envs").
-- Note that in order to run snakemake pipelines, you should follow one of the two options: 
+- To run the Snakemake pipeline, we strongly recommend setting a cluster profile.
+Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc).
+For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. The pipeline's Snakemake modules can then be run simply by ```snakemake --profile slurm``` or ```snakemake --profile lsf``` respectively.
+In that case, job submission would look like this:
+```snakemake --profile slurm --configfile config.yaml```
 
-a). set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. The pipeline's Snakemake modules can then be run simply by ```snakemake --profile slurm``` or ```snakemake --profile lsf``` respectively.
+!! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated. 
 
-b). run ```snakemake -s Snakefile``` from the main directory, using screen sessions in your local cluster. In this case, make sure that you add the ```--use-conda``` flag in your command.
-Job submission should look like this:
-```snakemake -S Snakefile --use-conda --configfile config.yaml --cluster-config cluster.yaml```
-Make sure to edit accordingly the cluster.yaml (name of the partition and the queue of your cluster/supercomputer).
 - If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and the `--configfile config.yaml` argument.
 - You can use either the ```range.left``` and ```range.right``` ranges from the Ricopili LD clumping procedure or ```beginning``` and ```end``` 3Mb ranges which are part of output of the the first module (fetch_UKB_LD_names). These ranges can be arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefiles.
 
