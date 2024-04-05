@@ -28,11 +28,7 @@ You need to install the following dependencies prior to the workflow execution.
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
 - Make sure to also follow the directory and file structures as found in the Github page ("workflow" and "resources", then "scripts" and "envs").
-- To run the Snakemake pipeline, we strongly recommend setting a cluster profile.
-
-Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc).
-For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. In that case, job submission would look like this:
-```snakemake --profile slurm --configfile config.yaml```
+- To run the Snakemake pipeline, we strongly recommend setting a cluster profile. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml```
 
 !! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated. 
 
