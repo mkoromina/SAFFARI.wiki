@@ -40,7 +40,7 @@ Both are outputted as part of the ```fetch_UKB_LD_names``` Snakemake module. Bot
 
 ## Inputs
 
-To run this Snakemake pipeline with the different "modules", you will need two main inputs: 
+* To run this Snakemake pipeline with the different "modules", you will need two main inputs: 
 
 (i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format). 
 
@@ -48,16 +48,16 @@ The currently accepted format is the standard [RICOPILI](https://sites.google.co
 
 (ii) a list of top loci to finemap (stored as a ```.csv```file). 
 
-GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [RICOPILI](https://sites.google.com/a/broadinstitute.org/ricopili/overview). Please check the files within the ```resources``` folder in this Github repository to get a better overview of the essential columns needed for both inputs.
+* GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [RICOPILI](https://sites.google.com/a/broadinstitute.org/ricopili/overview). Please check the files within the ```resources``` folder in this Github repository to get a better overview of the essential columns needed for both inputs.
 
-GWAS columns from RICOPILI-based sumstats include:
+* GWAS columns from RICOPILI-based sumstats include:
 - ```CHR```    ```SNP```     ```BP```    ```A1```    ```A2```    ```FRQ_A_41917```    ```FRQ_U_371549```    ```INFO```    ```OR```    ```SE```    ```P```  ```ngt```    ```Direction```    ```HetISqt```    ```HetDf```    ```HetPVa```   ```Nca```    ```Nco```   ```Neff_half```
 
 Note 1: If you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed prior to pipeline executions.
 
 Note 2: Minimum fields include a sample size parameter (n) and a whitespace-delimited input file with SNP rsids, chromosome and base pair info, and either a p-value, an effect size estimate and its standard error, a Z-score or a p-value.)
 
-Top loci file is derived from the Ricopili clumping procedure and should include the minimum fields:
+* Top loci file is derived from the Ricopili clumping procedure and should include the minimum fields:
 - ```SNP```    ```CHR```    ```BP```   ```range.left```    ```range.right```
 
 An example of a top loci file is provided within the resources folder and ```range.left``` and ```range.right``` are defined here as the used fine-mapping windows.
