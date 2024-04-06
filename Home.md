@@ -2,12 +2,12 @@
 
 ## **S**tatistical **A**nd **F**unctional **F**ine-m**A**pping of GWAS **R**isk loc**I**: **SAFFARI** 
 
-A comprehensive statistical and functional fine-mapping pipeline incorporating 4 methods (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and two fine-mapping windows.
-This workflow takes as an input GWAS summary statistics and outputs files for each method/reference panel/windows, in which the SNPs are ranked according to their posterior inclusion probability and the credible set.
+A comprehensive statistical and functional fine-mapping pipeline incorporating 4 methods (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (HRC, UKB) and different ranges of fine-mapping windows.
+This workflow takes as an input GWAS summary statistics and outputs files for each method/reference panel/windows, in which the SNPs are ranked according to their posterior inclusion probability and their inclusion in a 95% credible set.
 
 There are two different branches that are currently supported:
 - **main**: this branch can be used to run multiple GWAS at a time. (You can still run it for one GWAS at a time; to do this, you can also check the demo_oneGWAS/ folder.)
-- **using_GWAS_QTL_dictionary**: this branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file by the Raj Group (stored by the Raj Group in the Minerva cluster).
+- **using_GWAS_QTL_dictionary**: customized for the Raj Group in Mount Sinai. This branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file provided by the Raj Group.
 
 The **pipeline** is comprised of the following **2 Snakemake modules:**
 - fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names) while formatting accordingly the top loci file,
