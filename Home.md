@@ -35,6 +35,7 @@ You need to install the following dependencies prior to the workflow execution:
 - Options for fine-mapping windows: 
 (i) ```range.right``` ranges, representing the GWS locus window, or, 
 (ii) ```beginning``` and ```end```, representing a 3Mb window
+
 Both are outputted as part of the ```fetch_UKB_LD_names``` Snakemake module. Both of these can also be standalone arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefile.
 
 ## Inputs
@@ -51,12 +52,15 @@ GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforeha
 
 GWAS columns from RICOPILI-based sumstats include:
 - ```CHR```    ```SNP```     ```BP```    ```A1```    ```A2```    ```FRQ_A_41917```    ```FRQ_U_371549```    ```INFO```    ```OR```    ```SE```    ```P```  ```ngt```    ```Direction```    ```HetISqt```    ```HetDf```    ```HetPVa```   ```Nca```    ```Nco```   ```Neff_half```
-(Note: if you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed prior to pipeline executions).
-(Note 2: minimum fields include a sample size parameter (n) and a whitespace-delimited input file with SNP rsids, chromosome and base pair info, and either a p-value, an effect size estimate and its standard error, a Z-score or a p-value.)
+
+Note 1: If you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed prior to pipeline executions.
+
+Note 2: Minimum fields include a sample size parameter (n) and a whitespace-delimited input file with SNP rsids, chromosome and base pair info, and either a p-value, an effect size estimate and its standard error, a Z-score or a p-value.)
 
 Top loci file is derived from the Ricopili clumping procedure and should include the minimum fields:
 - ```SNP```    ```CHR```    ```BP```   ```range.left```    ```range.right```
-(An example of a top loci file is provided within the resources folder and ```range.left``` and ```range.right``` are defined here as the used fine-mapping windows).
+
+An example of a top loci file is provided within the resources folder and ```range.left``` and ```range.right``` are defined here as the used fine-mapping windows.
 
 
 ## Credits
