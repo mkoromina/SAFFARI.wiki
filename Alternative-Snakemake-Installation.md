@@ -1,4 +1,4 @@
-You can alternatively install Snakemake through micromamba.
+The section below provides code to alternatively install Snakemake through micromamba. Snakemake is needed to execute SAFFARI.
 
 Micromamba is a tiny version of the mamba package manager. It is a statically linked C++ executable with a separate command line interface. It does not need a base environment and does not come with a default version of Python.
 For more details see [here](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html).
