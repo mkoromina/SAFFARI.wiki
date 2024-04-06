@@ -10,11 +10,11 @@ There are two different branches that are currently supported:
 - **using_GWAS_QTL_dictionary**: customized for the Raj Group in Mount Sinai. This branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file provided by the Raj Group.
 
 The **pipeline** is comprised of the following **2 Snakemake modules:**
-- fetching the correct UKB LD matrix name for each GWS locus (fetch_UKB_LD_names) while formatting accordingly the top loci file,
-- running fine-mapping using GWAS summary statistics and LD reference panels (fine-mapping or fine-mapping_HRC)
+- selecting the correct UKB LD matrix for each locus to be fine-mapped, while formatting accordingly the top loci file(fetch_UKB_LD_names),
+- running the fine-mapping pipeline using GWAS summary statistics and LD reference panels (fine-mapping_multiple or fine-mapping_HRC_multiple)
 
 ## Dependencies
-You need to install the following dependencies prior to the workflow execution.
+You need to install the following dependencies prior to the workflow execution:
 - [Polyfun](https://github.com/omerwe/polyfun)
 - [FINEMAP](http://www.christianbenner.com/)
 - [SuSiE](https://github.com/stephenslab/susieR)
@@ -27,34 +27,36 @@ You need to install the following dependencies prior to the workflow execution.
 ## General notes
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
-- Make sure to also follow the directory and file structures as found in the Github page ("workflow" and "resources", then "scripts" and "envs").
-- To run the Snakemake pipeline, we strongly recommend setting a cluster profile. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml```
+- Make sure to also follow the directory and file structures as found in the Github page ("workflow" and "resources", then "scripts" and "envs" as subdirectories within "workflow").
+- To run the Snakemake pipeline, we strongly recommend setting up a **cluster profile**. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml```
 
-!! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated. 
+!! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated.
 
-- If you plan to run **multiple GWAS** at a time, then make sure you use the corresponding file with the **"_multiple"** extension and the `--configfile config.yaml` argument.
-- You can use either the ```range.left``` and ```range.right``` ranges from the Ricopili LD clumping procedure or ```beginning``` and ```end``` 3Mb ranges which are part of output of the the first module (fetch_UKB_LD_names). These ranges can be arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefiles.
+- Options for fine-mapping windows: 
+(i) ```range.right``` ranges, representing the GWS locus window, or, 
+(ii) ```beginning``` and ```end```, representing a 3Mb window
+Both are outputted as part of the ```fetch_UKB_LD_names``` Snakemake module. Both of these can also be standalone arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefile.
 
 ## Inputs
 
 To run this Snakemake pipeline with the different "modules", you will need two main inputs: 
 
-(i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format) and 
+(i) formatted and cleaned GWAS summary sumstats ( in a ```.gz``` format). 
+
+The currently accepted format is the standard [RICOPILI](https://sites.google.com/a/broadinstitute.org/ricopili/overview) output format 
 
 (ii) a list of top loci to finemap (stored as a ```.csv```file). 
 
-GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [Ricopili](https://sites.google.com/a/broadinstitute.org/ricopili/overview). Please check the files within the ```resources``` folder in this Github repository to get a better overview of the essential columns needed for both inputs.
+GWAS sumstats should be cleaned and any duplicate SNPs shall be removed beforehand. Both the top loci file and the GWAS sumstats should include the columns as outputted from [RICOPILI](https://sites.google.com/a/broadinstitute.org/ricopili/overview). Please check the files within the ```resources``` folder in this Github repository to get a better overview of the essential columns needed for both inputs.
 
-Future improvements in the pipeline include creating Snakemake rules for GWAS sumstats pre-processing and outputting the top loci file. In the meantime, GWAS sumstats in a Ricopili-based format are accepted as an input.
-
-GWAS columns from Ricopili-based sumstats include:
+GWAS columns from RICOPILI-based sumstats include:
 - ```CHR```    ```SNP```     ```BP```    ```A1```    ```A2```    ```FRQ_A_41917```    ```FRQ_U_371549```    ```INFO```    ```OR```    ```SE```    ```P```  ```ngt```    ```Direction```    ```HetISqt```    ```HetDf```    ```HetPVa```   ```Nca```    ```Nco```   ```Neff_half```
-(Note: if you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed).
+(Note: if you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed prior to pipeline executions).
 (Note 2: minimum fields include a sample size parameter (n) and a whitespace-delimited input file with SNP rsids, chromosome and base pair info, and either a p-value, an effect size estimate and its standard error, a Z-score or a p-value.)
 
 Top loci file is derived from the Ricopili clumping procedure and should include the minimum fields:
 - ```SNP```    ```CHR```    ```BP```   ```range.left```    ```range.right```
-(An example of a top loci file is provided within the resources folder; range.left and range.right are defined here as the 'fine-mapping windows').
+(An example of a top loci file is provided within the resources folder and ```range.left``` and ```range.right``` are defined here as the used fine-mapping windows).
 
 
 ## Credits
