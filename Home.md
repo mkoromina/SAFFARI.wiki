@@ -29,6 +29,7 @@ You need to install the following dependencies prior to the workflow execution:
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
 - Make sure to also follow the directory and file structures as found in the Github page ("workflow" and "resources", then "scripts" and "envs" as subdirectories within "workflow").
 - To run the Snakemake pipeline, we strongly recommend setting up a **cluster profile**. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml```
+- ```--configfile config.yaml```: make sure to list the correct top loci file per each Snakefile used. For ```fetch_UKB_names_LD_multiple``` we need the files with the extension of "_toploci.csv" and for ```finemapping_multiple``` we need the files with the extension of "_loci_ranges.tsv". 
 
 !! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated.
 
