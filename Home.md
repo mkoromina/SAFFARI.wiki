@@ -62,7 +62,7 @@ Minimum fields include a sample size parameter (n) and a whitespace-delimited in
 An example of a top loci file is provided within the resources folder and ```range.left``` and ```range.right``` are defined here as the used fine-mapping windows. These columns can be customize and may include any other fine-mapping ranges as the user wants to. 
 
 
-## Credits
+## Creditsm - Acknowledgements
 
 This work would not have been feasible without the contribution and wonderful work of other researchers:
 - Omer Weissbrod,
