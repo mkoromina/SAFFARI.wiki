@@ -25,6 +25,8 @@ You need to install the following dependencies prior to the workflow execution:
 
 **Current Snakemake version used: 7.6.2.**
 
+To download the latest SAFFARI version, simply do: ``git clone https://github.com/mkoromina/SAFFARI``
+
 ## Introduction to Snakemake
 You can find full documentation of Snakemake [here](https://snakemake.readthedocs.io/en/v7.32.3/). In this section, I’ll provide a brief overview and highlight some particularly useful commands.
 Snakemake is a pipeline tool based on Python. It consists of a series of rules, each acting as a set of instructions that guide Snakemake in generating specific outputs from given inputs. When a user requests an output, Snakemake executes all necessary rules to produce that output.
