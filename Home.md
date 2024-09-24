@@ -7,8 +7,8 @@ A comprehensive statistical and functional fine-mapping pipeline incorporating 4
 This workflow takes as an input GWAS summary statistics and **outputs** files for each method/reference panel/windows, in which the SNPs are ranked according to their posterior inclusion probability and their inclusion in a 95% credible set.
 
 There are two different branches that are currently supported:
-- **main**: this branch can be used to run multiple GWAS at a time. (You can still run it for one GWAS at a time; to do this, you can also check the demo_oneGWAS/ folder.)
-- **using_GWAS_QTL_dictionary**: customized for the Raj Group in Mount Sinai. This branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file provided by the Raj Group.
+- **main**: this branch can be used to run multiple GWAS at a time.
+- **using_GWAS_QTL_dictionary**: customized only for the Raj Group based in Mount Sinai. This branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file provided by the Raj Group.
 
 The **pipeline** is comprised of the following **2 Snakemake modules:**
 - selecting the correct UKB LD matrix for each locus to be fine-mapped, while formatting accordingly the top loci file(fetch_UKB_LD_names),
@@ -18,7 +18,7 @@ The **pipeline** is comprised of the following **2 Snakemake modules:**
 You need to install the following dependencies prior to the workflow execution:
 - [Polyfun](https://github.com/omerwe/polyfun)
 - [FINEMAP](http://www.christianbenner.com/)
-- [SuSiE](https://github.com/stephenslab/susieR)
+- [SuSiE](https://github.com/stephenslab/susieR) 
 - [Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html)
 - Annotations (**baseline LF2.2 model**) for estimating the functional priors can be downloaded from [here](https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz). 
 - Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (**s3://broad-alkesgroup-ukbb-ld/UKBB_LD/**).
@@ -51,7 +51,7 @@ You can run the pipeline like this: ```snakemake --profile slurm --configfile co
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
 - Make sure to also follow the directory and file structures as found in the Github page.
-Main directories within SAFFARI: "**workflow**", "**resources**", "**polyfun**". Then "**scripts**" and "**envs**" aew subdirectories within "workflow".
+Main directories within SAFFARI: "**workflow**", "**resources**", "**polyfun**". Then "**scripts**" and "**envs**" aew subdirectories within "workflow". Please check the READMEs in these directories too.
 - To run the Snakemake pipeline, we strongly recommend setting up a **cluster profile**. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. 
 In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml --use-conda```
 - ```--configfile config.yaml```: make sure to list the correct top loci file per each Snakefile used. For ```fetch_UKB_names_LD_multiple```, we need the files with the extension of "_toploci.csv", and for ```finemapping_multiple```, we need the files with the extension of "_loci_ranges.tsv". 
