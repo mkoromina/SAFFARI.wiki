@@ -25,18 +25,42 @@ You need to install the following dependencies prior to the workflow execution:
 
 **Current Snakemake version used: 7.6.2.**
 
-## General notes
+## Introduction to Snakemake
+You can find full documentation of Snakemake [here](https://snakemake.readthedocs.io/en/v7.32.3/). In this section, I’ll provide a brief overview and highlight some particularly useful commands.
+Snakemake is a pipeline tool based on Python. It consists of a series of rules, each acting as a set of instructions that guide Snakemake in generating specific outputs from given inputs. When a user requests an output, Snakemake executes all necessary rules to produce that output.
+
+``--use-conda``
+
+This command tells Snakemake to create and use the conda environment specified for each rule. This is a handy and reproducible way of installing and running code in a tightly controlled software environment. This command should always be used when running SAFFARI.
+
+``-np``
+
+This command performs a dry run, where Snakemake prints out all the jobs it would run, without actually running them. This is particularly useful if you want to see what would happen if you were to specify a certain output or rule. This helps avoid accidentally triggering 100s of unwanted jobs.
+
+``--cores``
+
+This command specifies the number of cores requested to run the SAFFARI pipeline. Strongly recommend using ``--cores 2`` for more computationally intensive procedures.
+
+``--configfile``
+
+This parameter can be used to specify the .yaml file you want Snakemake to use as the configuration file. Snakemake reads the default config.yaml file located in the pipeline directory to obtain its default parameters. This file is described below in detail (see [here](https://github.com/mkoromina/SAFFARI/blob/main/config.yaml)).
+
+You can run the pipeline like this: ```snakemake --profile slurm --configfile config.yaml --use-conda```.
+
+## Important notes
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
-- Make sure to also follow the directory and file structures as found in the Github page ("workflow" and "resources", then "scripts" and "envs" as subdirectories within "workflow").
-- To run the Snakemake pipeline, we strongly recommend setting up a **cluster profile**. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml```
+- Make sure to also follow the directory and file structures as found in the Github page.
+Main directories within SAFFARI: "**workflow**", "**resources**", "**polyfun**". Then "**scripts**" and "**envs**" aew subdirectories within "workflow".
+- To run the Snakemake pipeline, we strongly recommend setting up a **cluster profile**. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. 
+In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml --use-conda```
 - ```--configfile config.yaml```: make sure to list the correct top loci file per each Snakefile used. For ```fetch_UKB_names_LD_multiple```, we need the files with the extension of "_toploci.csv", and for ```finemapping_multiple```, we need the files with the extension of "_loci_ranges.tsv". 
 
-!! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated.
+!! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated in the latest Snakemake versions.
 
 - Options for fine-mapping windows: 
 (i) ```range.right``` ranges, representing the GWS locus window, or, 
-(ii) ```beginning``` and ```end```, representing a 3Mb window
+(ii) ```beginning``` and ```end```, representing a 3Mb window (optional)
 
 Both are outputted as part of the ```fetch_UKB_LD_names``` Snakemake module. Both of these can also be standalone arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefile.
 
@@ -62,7 +86,7 @@ Minimum fields include a sample size parameter (n) and a whitespace-delimited in
 An example of a top loci file is provided within the resources folder and ```range.left``` and ```range.right``` are defined here as the used fine-mapping windows. These columns can be customize and may include any other fine-mapping ranges as the user wants to. 
 
 
-## Creditsm - Acknowledgements
+## Credits - Acknowledgements
 
 This work would not have been feasible without the contribution and wonderful work of other researchers:
 - Omer Weissbrod,
