@@ -53,16 +53,21 @@ You can run the pipeline like this: ```snakemake --profile slurm --configfile co
 ## Important notes
 
 - You will need to **activate the snakemake conda/mamba environment** prior to the pipeline execution. 
+
 - Make sure to also follow the directory and file structures as found in the Github page.
 Main directories within SAFFARI: "**workflow**", "**resources**", "**polyfun**". Then "**scripts**" and "**envs**" aew subdirectories within "workflow". Please check the READMEs in these directories too.
-- To run the Snakemake pipeline, we strongly recommend setting up a **cluster profile**. Instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of job submission and execution. 
-In that case, job submission would look like this: ```snakemake --profile slurm --configfile config.yaml --use-conda```
-- ```--configfile config.yaml```: make sure to list the correct top loci file per each Snakefile used. For ```fetch_UKB_names_LD_multiple```, we need the files with the extension of "_toploci.csv", and for ```finemapping_multiple```, we need the files with the extension of "_loci_ranges.tsv". 
+
+- To run the Snakemake pipeline, I strongly recommend setting up a **cluster profile**. Fully detailed instructions for configurating profiles to run Snakemake jobs can be found [here](https://github.com/snakemake-profiles/doc). For example, you can set up a [slurm profile](https://github.com/Snakemake-Profiles/slurm) or a [lsf profile](https://github.com/Snakemake-Profiles/lsf), which will allow parallelization of jobs submission and execution. 
+In that case, a simple job submission would look like this: 
+```snakemake --profile slurm --configfile config.yaml --use-conda```
+
+- ```--configfile config.yaml```: make sure to list the correct top loci file per each Snakefile used. 
+For ```fetch_UKB_names_LD_multiple``` Snakefile, you need the files with the extension of "_toploci.csv", and for ```finemapping_multiple```, we need the files with the extension of "_loci_ranges.tsv". Examples of both type of files can be found within the `resources/` folder.
 
 !! Please note that the option [--cluster-config](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#cluster-configuration-deprecated) is deprecated in the latest Snakemake versions.
 
 - Options for fine-mapping windows: 
-(i) ```range.right``` ranges, representing the GWS locus window, or, 
+(i) ```range.right``` ranges, representing the GWS locus windows, or, 
 (ii) ```beginning``` and ```end```, representing a 3Mb window (optional)
 
 Both are outputted as part of the ```fetch_UKB_LD_names``` Snakemake module. Both of these can also be standalone arguments in the ```--start``` and ```--end``` flags of the fine-mapping rules within the Snakefile.
@@ -80,7 +85,7 @@ GWAS columns from RICOPILI-based sumstats include:
 
 If you need to exclude additional SNPs according to the MAF, then FRQ ricopili columns shall be renamed prior to pipeline executions.
 
-Minimum fields include a sample size parameter (n) and a whitespace-delimited input file with SNP rsids, chromosome and base pair info, and either a p-value, an effect size estimate and its standard error, a Z-score or a p-value.)
+The script tries to be flexible and accommodate multiple file formats and column names. Minimum fields include a sample size parameter (n) and a whitespace-delimited input file with SNP rsids, chromosome and base pair info, and either a p-value, an effect size estimate and its standard error, a Z-score or a p-value.)
 
 3. The top loci file is derived from the RICOPILI clumping procedure and should include the minimum fields:
 
