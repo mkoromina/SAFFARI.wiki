@@ -42,7 +42,7 @@ This command performs a dry run, where Snakemake prints out all the jobs it woul
 
 ``--cores``
 
-This command specifies the number of cores requested to run the SAFFARI pipeline. Strongly recommend using ``--cores 2`` for more computationally intensive procedures.
+This command specifies the number of cores requested to run the SAFFARI pipeline. You can increase the number of requested cores when running more computationally intensive procedures.
 
 ``--configfile``
 
