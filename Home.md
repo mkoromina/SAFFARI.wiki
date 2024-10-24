@@ -1,11 +1,12 @@
 ## Welcome to the **SAFFARI** wiki!
 
 **S**tatistical **A**nd **F**unctional **F**ine-m**A**pping of GWAS **R**isk loc**I**: **SAFFARI** 
+
 A comprehensive statistical and functional fine-mapping pipeline incorporating 4 methods (SuSiE, FINEMAP, Polyfun+SuSiE, Polyfun+FINEMAP), two reference panels (LD panel in plink format, UKB) and different ranges of fine-mapping windows.
 
-This workflow takes as an input GWAS summary statistics and **outputs** files for each method/reference panel/windows, in which the SNPs are ranked according to their posterior inclusion probability and their inclusion in a 95% credible set.
+This workflow takes as an **input** GWAS summary statistics and LD reference estimates and **outputs** files for each method/reference panel/windows. Each file corresponds to one fine-mapped locus and contains SNPs ranked according to their posterior inclusion probability and their inclusion in a 95% credible set.
 
-There are two different branches that are currently supported:
+There are two different **branches** that are currently supported:
 - **main**: this branch can be used to run multiple GWAS at a time.
 - **using_GWAS_QTL_dictionary**: customized only for the Raj Group based in Mount Sinai. This branch can be used to run multiple GWAS at a time using the GWAS_QTL_dictionary excel file provided by the Raj Group.
 
