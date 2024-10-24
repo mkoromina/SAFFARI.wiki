@@ -1,6 +1,7 @@
 ## Dependencies
 
 You need to install the following dependencies prior to the workflow execution:
+
 [Polyfun](https://github.com/omerwe/polyfun)
 ``` 
 git clone https://github.com/omerwe/polyfun
@@ -30,7 +31,7 @@ conda create -c conda-forge -c bioconda -n snakemake snakemake
 conda activate snakemake
 ```
 
-Annotations (**baseline LF2.2 model**) for estimating the functional priors can be downloaded from [here](https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz). 
+**Annotations** (**baseline LF2.2 model**) for estimating the functional priors can be downloaded from [here](https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz). 
 ```
 # download
 wget https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz
@@ -38,7 +39,7 @@ wget https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.U
 tar -xvzf baselineLF_v2.2.UKB.polyfun.tar.gz
 ```
 
-Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (**s3://broad-alkesgroup-ukbb-ld/UKBB_LD/**).
+**Precomputed UKB LD matrices** (Alkes Price group) can be downloaded from an Amazon S3 bucket (**s3://broad-alkesgroup-ukbb-ld/UKBB_LD/**).
 ```
 # if awscli is not available install via conda, mamba, or pip
 conda install awscli
