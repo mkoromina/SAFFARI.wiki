@@ -14,15 +14,57 @@ The **pipeline** is comprised of the following **2 Snakemake modules:**
 - selecting the correct UKB LD matrix for each locus to be fine-mapped, while formatting accordingly the top loci file(fetch_UKB_LD_names),
 - running the fine-mapping pipeline using GWAS summary statistics and LD reference panels (fine-mapping_multiple or fine-mapping_HRC_multiple)
 
+
 ## Dependencies
-You need to install the following dependencies prior to the workflow execution:
-- [Polyfun](https://github.com/omerwe/polyfun)
-- [FINEMAP](http://www.christianbenner.com/)
-- [SuSiE](https://github.com/stephenslab/susieR) 
-- [Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html)
+
+You need to install the following dependencies prior to the workflow execution: <br>
+[Polyfun](https://github.com/omerwe/polyfun)
+``` 
+git clone https://github.com/omerwe/polyfun
+cd polyfun
+conda env create -f polyfun.yml
+conda activate polyfun
+```
+[FINEMAP](http://www.christianbenner.com/)
+```
+wget http://www.christianbenner.com/finemap_v1.4.2_x86_64.tgz
+tar -xvzf finemap_v1.4.2_x86_64.tgz
+```
+
+[SuSiE](https://github.com/stephenslab/susieR) 
+```
+# install R package via conda
+conda install conda-forge::r-susier
+# or via R
+install.packages("susieR")
+```
+[Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html)
+
+```
+# create and activate environment
+conda create -c conda-forge -c bioconda -n snakemake snakemake
+conda activate snakemake
+```
 - Annotations (**baseline LF2.2 model**) for estimating the functional priors can be downloaded from [here](https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz). 
+
+```
+# download
+wget https://broad-alkesgroup-ukbb-ld.s3.amazonaws.com/UKBB_LD/baselineLF_v2.2.UKB.polyfun.tar.gz
+# unpack 
+tar -xvzf baselineLF_v2.2.UKB.polyfun.tar.gz
+```
 - Precomputed UKB LD matrices (Alkes Price group) can be downloaded from an Amazon S3 bucket (**s3://broad-alkesgroup-ukbb-ld/UKBB_LD/**).
-- Please make sure to check the README file [here](https://github.com/mkoromina/SAFFARI/tree/main/resources) as to how you should name and where you should download the folders contacting the LD panels and priors.
+
+```
+```
+# if awscli is not available install via conda, mamba, or pip
+conda install awscli
+# download
+aws s3 sync  s3://broad-alkesgroup-ukbb-ld/UKBB_LD/
+
+```
+- Please make sure to check the README file [here](https://github.com/mkoromina/SAFFARI/tree/main/resources) about how you should name and where you should download the folders containing the LD panels and priors.
+
 
 **Current Snakemake version used: 7.6.2.**
 
