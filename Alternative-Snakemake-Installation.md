@@ -40,7 +40,7 @@ Thanks Dennis van der Meer (@denvdm) for the alternative code!
 
 ## **Minimal Snakemake installation**
 
-Depending on the restrictions of different HPC clusters, I also provide below code for minimal snakemake installation:
+Depending on the restrictions of different HPC clusters, I also provide some code below for minimal snakemake installation:
 ````
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 sh Miniconda3-latest-Linux-x86_64.sh
