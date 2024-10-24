@@ -5,14 +5,13 @@ The top loci file `Mullins_2021_toploci.csv` contains the top GWAS loci with gen
 Make sure to also download <br> 
 (i) the **baseline-LF2.2 UKB annotations** <br>
 (ii) the **UKB LD matrices** and/or **plink bfiles for LD estimation** (depending on the LD format of your data) within the **resources/** directory. 
-To ease the running process process, shall be named as follows: (i) baseline-LF2.2 UKB annotations folder as **UKBB_priors**, (ii) the UKB LD panel as **UKBB_LD** and (iii) the plink bfiles for LD estimations as **genotype_ref_panel**.
 
 # File names
 
-To ease the running process process, the files/folders shall be named as follows: 
-(i) baseline-LF2.2 UKB annotations folder as UKBB_priors
-(ii) the UKB LD panel as UKBB_LD
-(iii) the plink bfiles for LD estimations as genotype_ref_panel
+To ease the running process process, the files/folders shall be named as follows: <br>
+(i) baseline-LF2.2 UKB annotations folder as **UKBB_priors**
+(ii) the UKB LD panel as **UKBB_LD**
+(iii) the plink bfiles for LD estimations as **genotype_ref_panel**
 
 Links to download these files can be found in the Dependency Wiki page.
 All data were retrieved from
