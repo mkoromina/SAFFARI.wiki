@@ -9,8 +9,8 @@ Make sure to also download <br>
 # File names
 
 To ease the running process process, the files/folders shall be named as follows: <br>
-(i) baseline-LF2.2 UKB annotations folder as **UKBB_priors**
-(ii) the UKB LD panel as **UKBB_LD**
+(i) baseline-LF2.2 UKB annotations folder as **UKBB_priors** <br>
+(ii) the UKB LD panel as **UKBB_LD** <br>
 (iii) the plink bfiles for LD estimations as **genotype_ref_panel**
 
 Links to download these files can be found in the Dependency Wiki page.
